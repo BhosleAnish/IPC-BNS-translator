@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IPC to BNS Converter | Law Enforcement Portal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-pattern"></div>
+    
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo-section">
+                    <div class="emblem">
+                        <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M24 4L4 14V24C4 34.4 10.8 44 24 44C37.2 44 44 34.4 44 24V14L24 4Z" stroke="currentColor" stroke-width="2" fill="none"/>
+                            <path d="M24 14V34M16 24H32" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div class="logo-text">
+                        <h1>LegalConvert</h1>
+                        <p class="subtitle">IPC ⇄ BNS Translation Portal</p>
+                    </div>
+                </div>
+                <nav class="nav-links">
+                    <a href="#converter" class="nav-link">Converter</a>
+                    <a href="#fir-creator" class="nav-link">FIR Creator</a>
+                    <a href="#about" class="nav-link">About</a>
+                    <a href="#guide" class="nav-link">Guide</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            <section class="hero-section">
+                <h2 class="hero-title">Bharatiya Nyaya Sanhita Converter</h2>
+                <p class="hero-description">
+                    Instantly translate between Indian Penal Code (1860) and Bharatiya Nyaya Sanhita (2023).
+                    <br>Professional tool for law enforcement, legal professionals, and researchers.
+                </p>
+            </section>
+
+            <!-- Converter Section -->
+            <div id="converter" class="converter-card">
+                <div class="converter-header">
+                    <button class="direction-btn active" id="ipc-to-bns-btn">
+                        <span class="btn-label">IPC → BNS</span>
+                        <span class="btn-sublabel">1860 to 2023</span>
+                    </button>
+                    <button class="swap-btn" id="swap-btn" title="Swap direction">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M7 16L3 12L7 8M17 8L21 12L17 16M3 12H21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                    <button class="direction-btn" id="bns-to-ipc-btn">
+                        <span class="btn-label">BNS → IPC</span>
+                        <span class="btn-sublabel">2023 to 1860</span>
+                    </button>
+                </div>
+                
+                <div class="converter-body">
+                    <div class="input-section">
+                        <div class="input-header">
+                            <label class="input-label" id="input-label">Indian Penal Code</label>
+                            <span class="year-badge" id="input-year">1860</span>
+                        </div>
+                        <div class="input-wrapper">
+                            <input 
+                                type="text" 
+                                class="section-input" 
+                                id="section-input" 
+                                placeholder="Enter section number (e.g., 302, 376, 420)"
+                                autocomplete="off"
+                            >
+                            <div class="input-decoration"></div>
+                        </div>
+                        <div class="suggestions" id="suggestions"></div>
+                    </div>
+
+                    <div class="divider">
+                        <div class="divider-icon">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M5 10H15M15 10L11 6M15 10L11 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <div class="output-section">
+                        <div class="output-header">
+                            <label class="output-label" id="output-label">Bharatiya Nyaya Sanhita</label>
+                            <span class="year-badge" id="output-year">2023</span>
+                        </div>
+                        <div class="output-box" id="output-box">
+                            <div class="placeholder-content">
+                                <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M24 8V24M24 32H24.02M42 24C42 33.9411 33.9411 42 24 42C14.0589 42 6 33.9411 6 24C6 14.0589 14.0589 6 24 6C33.9411 6 42 14.0589 42 24Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                                <p>Enter a section number to see the conversion</p>
+                            </div>
+                        </div>
+                        <div class="result-info" id="result-info" style="display: none;">
+                            <div class="info-row">
+                                <span class="info-label">Title:</span>
+                                <span class="info-value" id="result-title">-</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">Changes:</span>
+                                <span class="info-value" id="result-notes">-</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="converter-footer">
+                    <button class="action-btn convert-btn" id="convert-btn">
+                        <span>Convert</span>
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                    <button class="action-btn clear-btn" id="clear-btn">Clear</button>
+                </div>
+            </div>
+
+            <!-- FIR Creator Section -->
+            <section id="fir-creator" class="fir-section">
+                <div class="section-header">
+                    <h2 class="section-title">FIR Creator</h2>
+                    <p class="section-description">Create First Information Report with automatic IPC to BNS conversion</p>
+                </div>
+
+                <div class="fir-card">
+                    <form id="fir-form">
+                        <!-- FIR Basic Details -->
+                        <div class="fir-section-group">
+                            <h3 class="fir-section-title">FIR Details</h3>
+                            <div class="fir-form-grid">
+                                <div class="form-group">
+                                    <label class="form-label">FIR Number <span class="required">*</span></label>
+                                    <input type="text" class="form-input" id="fir-number" placeholder="e.g., 123/2024" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Date <span class="required">*</span></label>
+                                    <input type="date" class="form-input" id="fir-date" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Time <span class="required">*</span></label>
+                                    <input type="time" class="form-input" id="fir-time" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Police Station <span class="required">*</span></label>
+                                    <input type="text" class="form-input" id="police-station" placeholder="Enter police station" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">District <span class="required">*</span></label>
+                                    <input type="text" class="form-input" id="district" placeholder="Enter district" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Complainant Details -->
+                        <div class="fir-section-group">
+                            <h3 class="fir-section-title">Complainant Details</h3>
+                            <div class="fir-form-grid">
+                                <div class="form-group full-width">
+                                    <label class="form-label">Name <span class="required">*</span></label>
+                                    <input type="text" class="form-input" id="complainant-name" placeholder="Full name of complainant" required>
+                                </div>
+                                <div class="form-group full-width">
+                                    <label class="form-label">Address <span class="required">*</span></label>
+                                    <textarea class="form-textarea" id="complainant-address" rows="2" placeholder="Complete address" required></textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Phone Number <span class="required">*</span></label>
+                                    <input type="tel" class="form-input" id="complainant-phone" placeholder="Contact number" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Accused Details -->
+                        <div class="fir-section-group">
+                            <h3 class="fir-section-title">Accused Details</h3>
+                            <div class="fir-form-grid">
+                                <div class="form-group full-width">
+                                    <label class="form-label">Name</label>
+                                    <input type="text" class="form-input" id="accused-name" placeholder="Name of accused (if known)">
+                                </div>
+                                <div class="form-group full-width">
+                                    <label class="form-label">Address</label>
+                                    <textarea class="form-textarea" id="accused-address" rows="2" placeholder="Address of accused (if known)"></textarea>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Incident Details -->
+                        <div class="fir-section-group">
+                            <h3 class="fir-section-title">Incident Details</h3>
+                            <div class="fir-form-grid">
+                                <div class="form-group">
+                                    <label class="form-label">Date of Incident <span class="required">*</span></label>
+                                    <input type="date" class="form-input" id="incident-date" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Time of Incident <span class="required">*</span></label>
+                                    <input type="time" class="form-input" id="incident-time" required>
+                                </div>
+                                <div class="form-group full-width">
+                                    <label class="form-label">Place of Incident <span class="required">*</span></label>
+                                    <input type="text" class="form-input" id="incident-place" placeholder="Location where incident occurred" required>
+                                </div>
+                                <div class="form-group full-width">
+                                    <label class="form-label">Description of Incident <span class="required">*</span></label>
+                                    <textarea class="form-textarea" id="incident-description" rows="6" placeholder="Detailed description of the incident..." required></textarea>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Sections Applied -->
+                        <div class="fir-section-group">
+                            <h3 class="fir-section-title">Sections Applied</h3>
+                            <div class="sections-container">
+                                <div class="section-input-group">
+                                    <label class="form-label">Add IPC Section</label>
+                                    <div class="section-add-wrapper">
+                                        <input 
+                                            type="text" 
+                                            class="form-input section-search" 
+                                            id="ipc-section-input" 
+                                            placeholder="Type IPC section (e.g., 302, 376)"
+                                            autocomplete="off"
+                                        >
+                                        <button type="button" class="btn-add-section" id="add-ipc-section">
+                                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                <path d="M8 3V13M3 8H13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                            </svg>
+                                            Add
+                                        </button>
+                                    </div>
+                                    <div class="section-suggestions" id="ipc-suggestions"></div>
+                                </div>
+
+                                <!-- Selected Sections Display -->
+                                <div class="selected-sections" id="selected-sections">
+                                    <div class="no-sections-message">
+                                        <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M16 6V16M16 22H16.01M28 16C28 22.6274 22.6274 28 16 28C9.37258 28 4 22.6274 4 16C4 9.37258 9.37258 4 16 4C22.6274 4 28 9.37258 28 16Z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                        </svg>
+                                        <p>No sections added yet. Start by adding IPC sections above.</p>
+                                        <p class="hint">BNS equivalents will be shown automatically</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Form Actions -->
+                        <div class="fir-form-actions">
+                            <button type="button" class="btn-secondary" id="clear-fir-btn">Clear Form</button>
+                            <button type="submit" class="btn-primary" id="generate-fir-btn">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M14 10V12.6667C14 13.0203 13.8595 13.3594 13.6095 13.6095C13.3594 13.8595 13.0203 14 12.6667 14H3.33333C2.97971 14 2.64057 13.8595 2.39052 13.6095C2.14048 13.3594 2 13.0203 2 12.6667V10M11.3333 5.33333L8 2M8 2L4.66667 5.33333M8 2V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                                Generate & Download FIR
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <section class="info-section" id="about">
+                <div class="info-grid">
+                    <div class="info-card">
+                        <div class="info-icon">
+                            <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M8 4H24C26.2091 4 28 5.79086 28 8V24C28 26.2091 26.2091 28 24 28H8C5.79086 28 4 26.2091 4 24V8C4 5.79086 5.79086 4 8 4Z" stroke="currentColor" stroke-width="2"/>
+                                <path d="M12 12H20M12 16H20M12 20H16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <h3>About BNS</h3>
+                        <p>The Bharatiya Nyaya Sanhita, 2023 replaced the Indian Penal Code, 1860. It modernizes criminal law, introduces new offences like organized crime and terrorism, and enhances punishments for crimes against women and children.</p>
+                    </div>
+                    
+                    <div class="info-card">
+                        <div class="info-icon">
+                            <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M16 4L4 10V16C4 22.6274 9.37258 28 16 28C22.6274 28 28 22.6274 28 16V10L16 4Z" stroke="currentColor" stroke-width="2" fill="none"/>
+                                <path d="M16 12V20M12 16H20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <h3>Key Changes</h3>
+                        <p>Significant modifications include gender-neutral provisions, community service as punishment, enhanced digital crime provisions, and streamlined sections. Some offences have been restructured or moved to special legislation.</p>
+                    </div>
+                    
+                    <div class="info-card">
+                        <div class="info-icon">
+                            <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="16" cy="16" r="12" stroke="currentColor" stroke-width="2"/>
+                                <path d="M16 10V16L20 20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <h3>Effective Date</h3>
+                        <p>The Bharatiya Nyaya Sanhita came into force on July 1, 2024, completely replacing the IPC. All new cases are registered under BNS provisions, while historical references require conversion.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="guide-section" id="guide">
+                <h2 class="section-title">Quick Reference Guide</h2>
+                <div class="guide-grid">
+                    <div class="guide-item">
+                        <div class="guide-number">1</div>
+                        <h4>Common Offences</h4>
+                        <ul class="guide-list">
+                            <li><code>IPC 302</code> → <code>BNS 103</code> (Murder)</li>
+                            <li><code>IPC 376</code> → <code>BNS 64</code> (Rape)</li>
+                            <li><code>IPC 420</code> → <code>BNS 318(4)</code> (Cheating)</li>
+                            <li><code>IPC 379</code> → <code>BNS 303(2)</code> (Theft)</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="guide-item">
+                        <div class="guide-number">2</div>
+                        <h4>New Provisions</h4>
+                        <ul class="guide-list">
+                            <li><code>BNS 111</code> - Organised Crime (New)</li>
+                            <li><code>BNS 113</code> - Terrorist Act (New)</li>
+                            <li><code>BNS 304</code> - Snatching (New)</li>
+                            <li><code>BNS 152</code> - Endangering Sovereignty (Revised)</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="guide-item">
+                        <div class="guide-number">3</div>
+                        <h4>Important Notes</h4>
+                        <ul class="guide-list">
+                            <li>Community service introduced as punishment option</li>
+                            <li>Gender-neutral language throughout</li>
+                            <li>Enhanced punishments for crimes against women</li>
+                            <li>Some sections moved to special acts</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-left">
+                    <p class="footer-text">© 2024 LegalConvert. For informational purposes only.</p>
+                    <p class="footer-disclaimer">Always verify with official legal resources. Not legal advice.</p>
+                </div>
+                <div class="footer-right">
+                    <a href="https://www.indiacode.nic.in" target="_blank" class="footer-link">Official Legal Database</a>
+                    <a href="https://legislative.gov.in" target="_blank" class="footer-link">Legislative Department</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
